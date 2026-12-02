@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Темп — фитнес-клуб</title>
+<style>
+:root{--bg:#e8ebee;--sf:#f7f8f9;--ink:#101a2e;--mu:#53607a;--ln:#c6ccd6;--ac:#2646ff;--ai:#fff;--hi:#ffd23f;--ok:#0f7a56;--bd:#b83227;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1320;--sf:#171e30;--ink:#eef1f7;--mu:#9aa5bd;--ln:#2b3550;--ac:#7c90ff;--ai:#0b1020;--ok:#43c799;--bd:#ff7a6b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1320;--sf:#171e30;--ink:#eef1f7;--mu:#9aa5bd;--ln:#2b3550;--ac:#7c90ff;--ai:#0b1020;--ok:#43c799;--bd:#ff7a6b;color-scheme:dark}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+h1,h2,h3,.disp{font-family:"Bahnschrift","Arial Narrow","Roboto Condensed","Helvetica Neue",Arial,sans-serif;font-weight:800;letter-spacing:-.01em;margin:0}
+button,input,select{font:inherit;color:inherit}
+a{color:var(--ac)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.w{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--bg);border-bottom:1px solid var(--ln)}
+header .w{display:flex;align-items:center;gap:16px;padding-top:10px;padding-bottom:10px;flex-wrap:wrap}
+.logo{font-size:28px;text-decoration:none;color:var(--ink)}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{padding:8px 12px;border-radius:8px;text-decoration:none;color:var(--ink);white-space:nowrap}
+nav a:hover{background:var(--sf)}
+#theme{border:1.5px solid var(--ln);background:var(--sf);border-radius:10px;width:40px;height:40px;cursor:pointer}
+.btn{display:inline-block;border:2px solid var(--ink);background:var(--ink);color:var(--bg);padding:11px 20px;border-radius:12px;font-weight:700;cursor:pointer;text-decoration:none;text-align:center}
+.btn:hover{background:var(--ac);border-color:var(--ac);color:var(--ai)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--sf);color:var(--ink);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;background:transparent;color:var(--ink);border-color:var(--ln)}
+.btn.sm{padding:8px 14px;font-size:14px}
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;padding:44px 0 56px;align-items:start}
+h1{font-size:clamp(44px,7vw,84px);line-height:.95}
+.lead{font-size:18px;color:var(--mu);max-width:46ch;margin:20px 0 24px}
+.facts{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:10px}
+.facts li{padding-left:22px;position:relative}
+.facts li::before{content:"";position:absolute;left:0;top:.5em;width:10px;height:10px;background:var(--hi);border:2px solid var(--ink);border-radius:50%}
+.pass{background:var(--sf);border:2px solid var(--ink);border-radius:20px;padding:20px}
+.pass h2{font-size:26px;margin-bottom:14px}
+.g{margin:0 0 14px;border:0;padding:0}
+.g>b{display:block;font-size:14px;color:var(--mu);margin-bottom:6px;font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{flex:1 1 auto;position:relative}
+.seg input{position:absolute;opacity:0;inset:0}
+.seg span{display:block;text-align:center;padding:8px 10px;border:1.5px solid var(--ln);border-radius:10px;cursor:pointer;background:var(--bg);line-height:1.25}
+.seg small{display:block;font-size:12px;color:var(--mu)}
+.seg input:checked+span{background:var(--ink);color:var(--sf);border-color:var(--ink)}
+.seg input:checked+span small{color:var(--sf);opacity:.8}
+.seg input:focus-visible+span{outline:3px solid var(--ac);outline-offset:2px}
+.promo{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=text],input:not([type]),input[type=tel],select{border:1.5px solid var(--ln);background:var(--bg);border-radius:10px;padding:9px 12px;min-width:0}
+#msg{font-size:14px}
+.res{position:relative;border-top:2px dashed var(--ln);margin:18px -20px 0;padding:18px 20px 0}
+.res::before,.res::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--bg)}
+.res::before{left:-12px}.res::after{right:-12px}
+#tot{font-size:clamp(40px,7vw,58px);line-height:1}
+.sub{color:var(--mu);margin:6px 0 10px}
+.chip{display:inline-block;background:var(--hi);color:#101a2e;border-radius:8px;padding:2px 10px;font-weight:700;font-size:14px}
+#lines{list-style:none;margin:12px 0 16px;padding:0;font-size:14px;color:var(--mu)}
+#lines li{display:flex;justify-content:space-between;gap:12px;padding:3px 0;border-bottom:1px solid var(--ln)}
+section{padding:48px 0;border-top:1px solid var(--ln)}
+h2.t{font-size:clamp(30px,4.5vw,46px);margin-bottom:20px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.bar button.f{border:1.5px solid var(--ln);background:var(--sf);border-radius:999px;padding:7px 14px;cursor:pointer}
+.bar button.f[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.tabs button{flex:0 0 auto;min-width:68px;border:1.5px solid var(--ln);background:var(--sf);border-radius:12px;padding:8px 10px;cursor:pointer;font-weight:700}
+.tabs button small{display:block;font-weight:400;color:var(--mu);font-size:12px}
+.tabs button[aria-selected="true"]{background:var(--ac);border-color:var(--ac);color:var(--ai)}
+.tabs button[aria-selected="true"] small{color:var(--ai)}
+ul.l{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.cl,.rec{display:grid;grid-template-columns:76px 1fr 170px auto;gap:14px;align-items:center;background:var(--sf);border:1.5px solid var(--ln);border-radius:14px;padding:12px 16px}
+.cl.mine{border-color:var(--ok)}
+.tm{font-size:26px}
+.inf b{display:block}.inf span{color:var(--mu);font-size:14px}
+.sl{font-size:13px;color:var(--mu)}
+.sl i{display:block;height:6px;border-radius:3px;background:var(--ln);margin-top:5px;overflow:hidden}
+.sl i::after{content:"";display:block;height:100%;width:calc(var(--p)*100%);background:var(--ac)}
+.sl.full i::after{background:var(--bd)}
+.rec{grid-template-columns:1fr auto}
+.empty{padding:24px;border:1.5px dashed var(--ln);border-radius:14px;color:var(--mu)}
+details{background:var(--sf);border:1.5px solid var(--ln);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0;color:var(--mu)}
+footer{padding:36px 0 56px;border-top:1px solid var(--ln);color:var(--mu)}
+footer .w{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+dialog{border:2px solid var(--ink);border-radius:18px;background:var(--sf);color:var(--ink);padding:22px;width:min(440px,calc(100% - 32px))}
+dialog::backdrop{background:rgba(5,10,25,.6)}
+dialog[open]{animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(10px);opacity:0}}
+dialog h3{font-size:26px}
+dialog label{display:block;font-size:14px;color:var(--mu);margin-top:12px}
+dialog input{display:block;width:100%;margin-top:4px;color:var(--ink);font-size:16px}
+.er{color:var(--bd);font-size:13px;min-height:16px}
+.row{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+.code{font-size:40px;margin:8px 0}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:.25s;z-index:30;pointer-events:none;max-width:90%}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.card{background:var(--sf);border:1.5px solid var(--ln);border-radius:18px;padding:20px;box-shadow:0 6px 18px rgba(16,26,46,.07);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(16,26,46,.14)}
+.card.pop{border:2px solid var(--ac)}
+.card h3{font-size:24px}.card ul:not(.mini){padding-left:18px;color:var(--mu);margin:10px 0 16px}
+.card .pr{font-size:34px;margin-top:8px}
+.card>.btn{width:100%}
+button.card{text-align:left;cursor:pointer;color:inherit;font:inherit;width:100%}
+.av{width:56px;height:56px;border-radius:50%;background:var(--ac);color:var(--ai);display:grid;place-items:center;font-size:26px;margin-bottom:10px}
+.st{color:#e0a000;letter-spacing:2px}
+#note:not(:empty){background:var(--hi);color:#101a2e;border-radius:12px;padding:10px 16px;margin-top:12px;font-weight:600}
+.acc{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.mini{list-style:none;padding:0;margin:8px 0 0;font-size:14px;color:var(--mu)}.mini li{padding:6px 0;border-bottom:1px solid var(--ln);display:flex;justify-content:space-between;gap:8px;align-items:center}
+.big{font-size:40px}
+.fm label{display:block;font-size:14px;color:var(--mu);margin-top:10px}
+.fm input,.fm select,.fm textarea{display:block;width:100%;margin-top:4px;font:inherit;font-size:16px;color:var(--ink);border:1.5px solid var(--ln);background:var(--bg);border-radius:10px;padding:9px 12px}
+.note2{font-size:13px;color:var(--mu)}
+#qr{display:inline-block;background:#fff;padding:8px;border-radius:10px;margin:8px 0}
+@media(max-width:860px){.hero{grid-template-columns:1fr;gap:28px;padding-top:28px}}
+@media(max-width:640px){.cl{grid-template-columns:64px 1fr;}.cl .sl,.cl .btn{grid-column:1/-1}.rec{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="logo disp" href="#top">Темп</a>
+<nav aria-label="Разделы"><a href="#plans">Тарифы</a><a href="#schedule">Расписание</a><a href="#acc">Кабинет</a><a href="#reviews">Отзывы</a><a href="#promos">Акции</a><a href="#faq">Вопросы</a></nav>
+<button id="theme" aria-label="Сменить тему оформления" title="Светлая и тёмная тема">◐</button>
+</div></header>
+
+<div id="note" class="w" role="status"></div>
+<main id="top" class="w">
+<div class="hero">
+<div>
+<h1>Тренируйся в своём темпе</h1>
+<p class="lead">Соберите абонемент и узнайте цену за полминуты. Выберите занятие в расписании и приходите на пробное. Первая тренировка бесплатная.</p>
+<a class="btn" href="#schedule">Выбрать пробное занятие</a>
+<ul class="facts"><li>Зал, бассейн и 20 групповых занятий в неделю</li><li>Заморозка абонемента до 30 дней</li><li>Запись и отмена без звонков, в любое время</li></ul>
+</div>
+
+<div class="pass" id="calc">
+<h2>Ваш абонемент</h2>
+<fieldset class="g"><b>Срок</b><div class="seg">
+<label><input type="radio" name="term" value="1"><span>1 мес</span></label>
+<label><input type="radio" name="term" value="3"><span>3 мес<small>−8%</small></span></label>
+<label><input type="radio" name="term" value="6"><span>6 мес<small>−15%</small></span></label>
+<label><input type="radio" name="term" value="12"><span>12 мес<small>−22%</small></span></label></div></fieldset>
+<fieldset class="g"><b>Время посещения</b><div class="seg">
+<label><input type="radio" name="time" value="full"><span>Весь день<small>18 000 ₸ в месяц</small></span></label>
+<label><input type="radio" name="time" value="am"><span>До 16:00<small>13 000 ₸ в месяц</small></span></label></div></fieldset>
+<fieldset class="g"><b>Дополнительно</b><div class="seg">
+<label><input type="checkbox" id="pool"><span>Бассейн<small>+6 000 ₸ в месяц</small></span></label>
+<label><input type="checkbox" id="sauna"><span>Сауна<small>+3 000 ₸ в месяц</small></span></label>
+<label><input type="checkbox" id="stud"><span>Я студент<small>−10% на зал</small></span></label></div></fieldset>
+<fieldset class="g"><b>Персональные тренировки, 4 500 ₸ за занятие</b><div class="seg">
+<label><input type="radio" name="pt" value="0"><span>Без них</span></label>
+<label><input type="radio" name="pt" value="4"><span>4 в месяц</span></label>
+<label><input type="radio" name="pt" value="8"><span>8 в месяц</span></label></div></fieldset>
+<div class="g"><b>Промокод</b><div class="promo"><input id="promo" type="text" placeholder="Например, TEMPO5" autocomplete="off" aria-label="Промокод"><span id="msg" aria-live="polite"></span></div></div>
+<div class="res">
+<div class="disp" id="tot" aria-live="polite">0 ₸</div>
+<div class="sub"><span id="per"></span> <span class="chip" id="sav" hidden></span></div>
+<ul id="lines"></ul>
+<button class="btn" id="order" style="width:100%">Оформить заявку на абонемент</button>
+</div></div>
+</div>
+
+<section id="why"><h2 class="t">Почему «Темп»</h2><div class="cards">
+<div class="card"><h3>Всё в одном месте</h3><p class="sub">Тренажёрный зал, групповые занятия, бассейн и сауна.</p></div>
+<div class="card"><h3>Запись без звонков</h3><p class="sub">Расписание, свободные места и лист ожидания прямо на сайте.</p></div>
+<div class="card"><h3>Прозрачная цена</h3><p class="sub">Калькулятор показывает итог и экономию до оформления заявки.</p></div>
+<div class="card"><h3>Гибкий график</h3><p class="sub">Ранние утренние и поздние вечерние группы, работаем до 23:00.</p></div></div>
+<h2 class="t" style="margin-top:40px">Направления</h2><div class="cards" id="dirs"></div>
+<h2 class="t" style="margin-top:40px">Тренеры</h2><div class="cards" id="coaches"></div></section>
+<section id="plans"><h2 class="t">Тарифы</h2><div class="cards" id="plans-l"></div><p class="note2">Нужен другой набор услуг? Соберите свой абонемент в <a href="#calc">калькуляторе</a>. Оплата на ресепшн: сайт принимает заявку, но не списывает деньги.</p></section>
+<section id="schedule">
+<h2 class="t">Расписание на неделю</h2>
+<div class="bar" id="types">
+<button class="f" data-t="all" aria-pressed="true">Все</button><button class="f" data-t="power" aria-pressed="false">Силовые</button><button class="f" data-t="cardio" aria-pressed="false">Кардио</button><button class="f" data-t="mind" aria-pressed="false">Йога и растяжка</button>
+<select id="coach" aria-label="Тренер"><option value="all">Все тренеры</option></select></div>
+<div class="tabs" id="tabs" role="tablist"></div>
+<ul class="l" id="list"></ul>
+</section>
+
+<section id="acc-s"><h2 class="t" id="acc">Личный кабинет</h2><div class="acc" id="accb"></div></section>
+<section id="mine">
+<h2 class="t">Мои записи</h2>
+<ul class="l" id="recs"></ul>
+</section>
+
+<section id="reviews"><h2 class="t">Отзывы</h2><p class="sub" id="avg"></p><div class="acc"><form class="card fm" id="rf" novalidate><h3>Оставить отзыв</h3><label>Имя<input id="r_n"></label><label>Оценка<select id="r_r"><option value="5">★★★★★ Отлично</option><option value="4">★★★★ Хорошо</option><option value="3">★★★ Нормально</option><option value="2">★★ Плохо</option><option value="1">★ Ужасно</option></select></label><label>Отзыв<textarea id="r_t" rows="3"></textarea></label><div class="er" id="r_e"></div><button class="btn">Опубликовать</button></form><div id="rl" class="cards" style="grid-column:span 2"></div></div></section>
+<section id="promos"><h2 class="t">Акции</h2><div class="cards">
+<div class="card"><h3>−5% по промокоду</h3><p class="sub">Промокод TEMPO5 работает на любой абонемент.</p><button class="btn sm" data-p="1">Применить в калькуляторе</button></div>
+<div class="card"><h3>Студентам −10%</h3><p class="sub">Скидка на зал суммируется со скидкой за срок.</p><button class="btn sm" data-s="1">Включить в калькуляторе</button></div>
+<div class="card"><h3>Первое занятие бесплатно</h3><p class="sub">Выберите группу в расписании и запишитесь на пробное.</p><a class="btn sm" href="#schedule">Выбрать занятие</a></div></div></section>
+<section id="faq">
+<h2 class="t">Частые вопросы</h2>
+<details><summary>Что взять на пробное занятие?</summary><p>Сменную обувь, полотенце и воду. Остальное выдадим на месте: шкафчик, коврик и гостевое полотенце.</p></details>
+<details><summary>Можно ли отменить запись?</summary><p>Да, в разделе «Мои записи» одним нажатием. Место сразу вернётся в расписание.</p></details>
+<details><summary>Как работает заморозка?</summary><p>Абонемент от 3 месяцев можно заморозить до 30 дней за весь срок. Достаточно сообщить на ресепшн или в WhatsApp.</p></details>
+<details><summary>Есть ли скидки?</summary><p>Студентам — 10% на зал, а длинные абонементы дешевле до 22%. Промокод вводится в калькуляторе.</p></details>
+<details><summary>Нужна ли справка от врача?</summary><p>Для зала и групповых занятий не нужна. Для бассейна понадобится справка не старше 6 месяцев.</p></details>
+</section>
+</main>
+
+<footer><div class="w">
+<div><b class="disp" style="font-size:22px;color:var(--ink)">Темп</b><br>Фитнес-клуб</div>
+<div>Ежедневно 07:00–23:00<br>ул. Победы, 12</div>
+<div><a href="tel:+77000000000">+7 700 000-00-00</a><br><a id="wa" href="#" target="_blank" rel="noopener">Написать в WhatsApp</a></div>
+</div></footer>
+
+<dialog id="dlg" aria-labelledby="dT">
+<form id="f" novalidate>
+<h3 id="dT"></h3><p id="dS" class="sub"></p>
+<label for="nm">Имя<input id="nm" autocomplete="name"></label><div class="er" id="e1"></div>
+<label for="ph">Телефон<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__"></label><div class="er" id="e2"></div>
+<div class="row"><button class="btn">Подтвердить</button><button type="button" class="btn ghost" id="cx">Отмена</button></div>
+</form>
+<div id="ok" hidden>
+<h3>Заявка принята</h3><p class="sub" id="oS"></p><div class="disp code" id="oC"></div>
+<p class="sub">Назовите этот код на ресепшн. Записи хранятся в этом браузере.</p>
+<div class="row"><a class="btn" id="oW" href="#" target="_blank" rel="noopener">Отправить в WhatsApp</a><button class="btn ghost" id="oX" type="button">Закрыть</button></div>
+</div>
+</dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+(function(){
+var CFG={wa:'77000000000',promo:{TEMPO5:.05}};
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var fmt=function(n){return Math.round(n).toLocaleString('ru-RU')+' ₸'};
+var esc=function(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML};
+var st={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var toastT;function toast(m){var t=$('#toast');t.textContent=m;t.className='on';clearTimeout(toastT);toastT=setTimeout(function(){t.className=''},2600)}
+var waLink=function(txt){return 'https://wa.me/'+CFG.wa+'?text='+encodeURIComponent(txt)};
+$('#wa').href=waLink('Здравствуйте! Хочу узнать про абонемент в «Темп».');
+
+/* ---------- тема ---------- */
+var th=st.get('tempo_theme',null);if(th)document.documentElement.setAttribute('data-theme',th);
+$('#theme').onclick=function(){var dark=document.documentElement.getAttribute('data-theme')==='dark'||(!document.documentElement.getAttribute('data-theme')&&matchMedia('(prefers-color-scheme: dark)').matches);var n=dark?'light':'dark';document.documentElement.setAttribute('data-theme',n);st.set('tempo_theme',n)};
+
+/* ---------- калькулятор ---------- */
+var S=st.get('tempo_calc',{term:3,time:'full',pool:false,sauna:false,stud:false,pt:0,promo:''});
+var DISC={1:0,3:.08,6:.15,12:.22};
+function setUI(){$('input[name=term][value="'+S.term+'"]').checked=true;$('input[name=time][value="'+S.time+'"]').checked=true;$('input[name=pt][value="'+S.pt+'"]').checked=true;$('#pool').checked=S.pool;$('#sauna').checked=S.sauna;$('#stud').checked=S.stud;$('#promo').value=S.promo}
+function readUI(){S.term=+$('input[name=term]:checked').value;S.time=$('input[name=time]:checked').value;S.pt=+$('input[name=pt]:checked').value;S.pool=$('#pool').checked;S.sauna=$('#sauna').checked;S.stud=$('#stud').checked;S.promo=$('#promo').value.trim().toUpperCase()}
+var plan={};
+function calc(){
+ var base=S.time==='full'?18000:13000,gym=S.stud?base*.9:base,pool=S.pool?6000:0,sauna=S.sauna?3000:0,pt=S.pt*4500;
+ var monthly=gym+pool+sauna+pt,full=monthly*S.term,afterTerm=full*(1-DISC[S.term]),pr=CFG.promo[S.promo]||0,total=afterTerm*(1-pr),save=full-total;
+ var msg=$('#msg');if(!S.promo){msg.textContent='';}else if(pr){msg.textContent='Промокод применён: −'+Math.round(pr*100)+'%';msg.style.color='var(--ok)'}else{msg.textContent='Такого промокода нет';msg.style.color='var(--bd)'}
+ $('#tot').textContent=fmt(total);
+ $('#per').textContent='≈ '+fmt(total/S.term)+' в месяц';
+ var sv=$('#sav');sv.hidden=save<1;sv.textContent='Экономия '+fmt(save);
+ var L=[['Зал, '+(S.time==='full'?'весь день':'до 16:00')+(S.stud?', студенческая скидка':''),gym*S.term]];
+ if(pool)L.push(['Бассейн',pool*S.term]);if(sauna)L.push(['Сауна',sauna*S.term]);if(pt)L.push(['Персональные: '+S.pt+' в месяц',pt*S.term]);
+ if(DISC[S.term])L.push(['Скидка за срок −'+Math.round(DISC[S.term]*100)+'%',-full*DISC[S.term]]);
+ if(pr)L.push(['Промокод '+S.promo,-afterTerm*pr]);
+ $('#lines').innerHTML=L.map(function(r){return '<li><span>'+esc(r[0])+'</span><span>'+(r[1]<0?'−':'')+fmt(Math.abs(r[1]))+'</span></li>'}).join('');
+ plan={title:'Абонемент на '+S.term+' '+(S.term===1?'месяц':S.term<5?'месяца':'месяцев')+(S.pool?', бассейн':'')+(S.sauna?', сауна':'')+(S.pt?', персональные '+S.pt+'/мес':''),total:total};
+ st.set('tempo_calc',S);
+}
+$('#calc').addEventListener('input',function(){readUI();calc()});
+$('#order').onclick=function(){openDlg({kind:'plan',title:'Заявка на абонемент',sub:plan.title+'. Итого '+fmt(plan.total)+'.',what:plan.title+' — '+fmt(plan.total),term:S.term})};
+
+/* ---------- расписание ---------- */
+var CL=[[0,'07:30','Йога','mind','Айгерим','Любой',14,60],[0,'18:30','Силовая круговая','power','Данияр','Средний',16,50],[0,'19:45','Зумба','cardio','Мадина','Любой',20,55],
+[1,'08:00','Пилатес','mind','Айгерим','Начальный',12,55],[1,'18:00','Кроссфит','power','Данияр','Продвинутый',12,60],[1,'19:30','Стретчинг','mind','Мадина','Любой',16,45],
+[2,'07:30','Кардио-интервалы','cardio','Руслан','Средний',16,45],[2,'18:30','Йога','mind','Айгерим','Начальный',14,60],[2,'19:45','Бокс для начинающих','power','Руслан','Начальный',12,60],
+[3,'08:00','Силовая круговая','power','Данияр','Начальный',16,50],[3,'18:30','Зумба','cardio','Мадина','Любой',20,55],[3,'19:45','Пилатес','mind','Айгерим','Средний',12,55],
+[4,'07:30','Кроссфит','power','Данияр','Средний',12,60],[4,'18:00','Кардио-интервалы','cardio','Руслан','Начальный',16,45],[4,'19:15','Стретчинг','mind','Мадина','Любой',16,45],
+[5,'10:00','Йога','mind','Айгерим','Любой',16,60],[5,'11:15','Бокс для начинающих','power','Руслан','Начальный',12,60],[5,'12:30','Зумба','cardio','Мадина','Любой',20,55],
+[6,'11:00','Пилатес','mind','Айгерим','Любой',12,55],[6,'12:15','Кроссфит','power','Данияр','Средний',12,60]];
+var WD=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'],MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],WDL=['понедельник','вторник','среда','четверг','пятница','суббота','воскресенье'];
+var days=[],now=new Date();
+for(var i=0;i<7;i++){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i);days.push({d:d,wd:(d.getDay()+6)%7,iso:d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()})}
+var cur=0,F={type:'all',coach:'all'},recs=st.get('tempo_rec',[]);
+var coaches=[];CL.forEach(function(c){if(coaches.indexOf(c[4])<0)coaches.push(c[4])});
+$('#coach').innerHTML+=coaches.map(function(c){return '<option>'+c+'</option>'}).join('');
+function sess(day,idx){var c=CL[idx],cap=c[6],b=Math.min(cap-2,Math.floor(cap*(.35+((idx*37+day.d.getDate()*11)%50)/100)));if((idx+day.d.getDate())%9===0)b=cap;return {id:day.iso+'|'+idx,c:c,cap:cap,base:b}}
+var mineSet=function(id){return recs.some(function(r){return r.sid===id&&r.kind==='class'})},waitSet=function(id){return recs.some(function(r){return r.sid===id&&r.kind==='wait'})};
+function renderTabs(){$('#tabs').innerHTML=days.map(function(x,i){return '<button role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'">'+(i===0?'Сегодня':i===1?'Завтра':WD[x.wd])+'<small>'+x.d.getDate()+' '+MON[x.d.getMonth()]+'</small></button>'}).join('')}
+function renderList(){
+ var day=days[cur],h='',n=new Date();
+ CL.forEach(function(c,idx){
+  if(c[0]!==day.wd||(F.type!=='all'&&c[3]!==F.type)||(F.coach!=='all'&&c[4]!==F.coach))return;
+  var s=sess(day,idx),mine=mineSet(s.id),taken=s.base+(mine?1:0),free=s.cap-taken,hm=c[1].split(':'),start=new Date(day.d.getFullYear(),day.d.getMonth(),day.d.getDate(),+hm[0],+hm[1]),past=start<n;
+  var wl=waitSet(s.id),b=(mine||wl)?'<button class="btn ghost sm" data-cancel="'+s.id+'" data-t="'+(wl?'Выйти из очереди':'Отменить запись')+'">'+(wl?'Выйти из очереди':'Отменить запись')+'</button>':past?'<button class="btn sm" disabled>Прошло</button>':free<=0?'<button class="btn sm" data-wait="'+s.id+'">В лист ожидания</button>':'<button class="btn sm" data-book="'+s.id+'">Записаться</button>';
+  h+='<li class="cl'+(mine?' mine':'')+'"><div class="tm disp">'+c[1]+'</div><div class="inf"><b>'+c[2]+'</b><span>'+c[4]+', '+c[5].toLowerCase()+', '+c[7]+' мин</span></div><div class="sl'+(free<=0?' full':'')+'">'+(free<=0?'Мест нет':'Свободно '+free+' из '+s.cap)+'<i style="--p:'+(taken/s.cap)+'"></i></div>'+b+'</li>';
+ });
+ $('#list').innerHTML=h||'<li class="empty">В этот день нет занятий по выбранным фильтрам. Попробуйте другой день или сбросьте фильтры.</li>';
+}
+$('#tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;renderTabs();renderList()};
+$('#types').onclick=function(e){var b=e.target.closest('button');if(!b)return;F.type=b.dataset.t;$$('#types .f').forEach(function(x){x.setAttribute('aria-pressed',x===b)});renderList()};
+$('#coach').onchange=function(){F.coach=this.value;renderList()};
+function findSess(id){var p=id.split('|'),day=days.filter(function(x){return x.iso===p[0]})[0];return {day:day,s:sess(day,+p[1])}}
+function whenStr(day,c){return WDL[day.wd]+', '+day.d.getDate()+' '+MON[day.d.getMonth()]+', '+c[1]}
+$('#list').onclick=function(e){
+ var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.book||b.dataset.wait){var f=findSess(b.dataset.book||b.dataset.wait),w=whenStr(f.day,f.s.c),wt=!!b.dataset.wait,hm=f.s.c[1].split(':');openDlg({kind:wt?'wait':'class',ts:new Date(f.day.d.getFullYear(),f.day.d.getMonth(),f.day.d.getDate(),+hm[0],+hm[1]).getTime(),dir:f.s.c[2],mins:f.s.c[7],sid:f.s.id,title:wt?'Лист ожидания':'Пробное занятие',sub:f.s.c[2]+' — '+w+', тренер '+f.s.c[4]+'.',what:'Пробное занятие «'+f.s.c[2]+'», '+w,when:w})}
+ else if(b.dataset.cancel)cancelBtn(b,function(){removeRec(function(r){return r.sid===b.dataset.cancel})});
+};
+function cancelBtn(b,fn){if(!b.dataset.arm){b.dataset.arm=1;b.textContent='Точно отменить?';setTimeout(function(){if(b.isConnected){delete b.dataset.arm;b.textContent=b.dataset.t}},3000);return}fn()}
+function removeRec(test){recs=recs.filter(function(r){return !test(r)});var sb=st.get('tempo_sub',null);if(sb&&!recs.some(function(r){return r.code===sb.code}))st.set('tempo_sub',null);st.set('tempo_rec',recs);renderList();renderRecs();toast('Запись отменена')}
+
+/* ---------- мои записи ---------- */
+function renderRecs(){
+ $('#recs').innerHTML=recs.length?recs.map(function(r){return '<li class="rec"><div class="inf"><b>'+esc(r.title)+'</b><span>'+esc(r.when||'')+(r.when?', ':'')+'код '+esc(r.code)+', на имя '+esc(r.name)+'</span></div><button class="btn ghost sm" data-code="'+esc(r.code)+'" data-t="Отменить">Отменить</button></li>'}).join(''):'<li class="empty">Пока ничего нет. Выберите занятие в расписании или оформите абонемент.</li>';
+}
+$('#recs').onclick=function(e){var b=e.target.closest('button');if(!b)return;cancelBtn(b,function(){removeRec(function(r){return r.code===b.dataset.code})})};
+
+/* ---------- форма ---------- */
+var dlg=$('#dlg'),ctx=null,prof=st.get('tempo_prof',{name:'',phone:''});
+function openDlg(c){ctx=c;$('#dT').textContent=c.title;$('#dS').textContent=c.sub;$('#nm').value=prof.name;$('#ph').value=prof.phone;$('#e1').textContent=$('#e2').textContent='';$('#f').hidden=false;$('#ok').hidden=true;if(dlg.showModal)dlg.showModal();else dlg.setAttribute('open','')}
+$('#cx').onclick=function(){dlg.close()};$('#oX').onclick=function(){dlg.close()};
+dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close()});
+$('#ph').addEventListener('input',function(){var v=this.value.replace(/\D/g,'');if(v[0]==='8')v='7'+v.slice(1);if(v&&v[0]!=='7')v='7'+v;v=v.slice(0,11);var o='';if(v){o='+7';if(v.length>1)o+=' ('+v.slice(1,4);if(v.length>4)o+=') '+v.slice(4,7);if(v.length>7)o+='-'+v.slice(7,9);if(v.length>9)o+='-'+v.slice(9,11)}this.value=o});
+$('#f').addEventListener('submit',function(e){
+ e.preventDefault();
+ var name=$('#nm').value.trim(),ph=$('#ph').value,ok=true;
+ $('#e1').textContent=name.length<2?(ok=false,'Введите имя, минимум 2 буквы'):'';
+ $('#e2').textContent=ph.replace(/\D/g,'').length<11?(ok=false,'Введите номер полностью, например +7 700 000-00-00'):'';
+ if(!ok)return;
+ var code='TM-'+(1000+Math.floor(Math.random()*9000));
+ recs.push({ts:ctx.ts||0,dir:ctx.dir||'',mins:ctx.mins||0,code:code,kind:ctx.kind,sid:ctx.sid||null,title:ctx.kind==='class'?'Пробное занятие':ctx.title,when:ctx.when||ctx.sub,name:name,phone:ph});
+ if(ctx.kind==='plan'){var s0=new Date();st.set('tempo_sub',{code:code,title:ctx.what,end:new Date(s0.getFullYear(),s0.getMonth()+(ctx.term||1),s0.getDate()).getTime()})}st.set('tempo_rec',recs);prof={name:name,phone:ph};st.set('tempo_prof',prof);
+ $('#f').hidden=true;$('#ok').hidden=false;$('#oS').textContent=ctx.sub;$('#oC').textContent=code;
+ $('#oW').href=waLink('Здравствуйте! Я '+name+', код записи '+code+'. '+ctx.what+'. Тел. '+ph);
+ renderList();renderRecs();
+});
+
+/* ===== разделы сайта ===== */
+var dfmt=function(t){var d=new Date(t);return d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear()},hhmm=function(t){return new Date(t).toTimeString().slice(0,5)};
+function goto(id){var el=$(id);if(el)el.scrollIntoView()}
+$('#dirs').innerHTML=[['power','Силовые','Круговые тренировки, кроссфит, бокс для начинающих'],['cardio','Кардио','Зумба и интервалы для выносливости'],['mind','Йога и растяжка','Йога, пилатес и стретчинг для восстановления']].map(function(x){return '<button class="card" data-t="'+x[0]+'"><h3>'+x[1]+'</h3><p class="sub">'+x[2]+'</p><b>Смотреть расписание</b></button>'}).join('');
+$('#dirs').onclick=function(e){var b=e.target.closest('button');if(!b)return;F.type=b.dataset.t;$$('#types .f').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.t===F.type)});renderList();goto('#schedule')};
+$('#coaches').innerHTML=coaches.map(function(c){var ds=[];CL.forEach(function(x){if(x[4]===c&&ds.indexOf(x[2])<0)ds.push(x[2])});return '<button class="card" data-c="'+c+'"><div class="av disp">'+c[0]+'</div><h3>'+c+'</h3><p class="sub">'+ds.join(', ')+'</p></button>'}).join('');
+$('#coaches').onclick=function(e){var b=e.target.closest('button');if(!b)return;F.coach=b.dataset.c;$('#coach').value=F.coach;renderList();goto('#schedule')};
+var T=[{n:'Старт',d:'Зал до 16:00, 1 месяц',term:1,time:'am',pool:0,sauna:0,l:['Все групповые занятия','Без бассейна и сауны']},{n:'Баланс',d:'Зал весь день, 3 месяца',term:3,time:'full',pool:0,sauna:0,l:['Все групповые занятия','Скидка за срок −8%']},{n:'Максимум',d:'Зал, бассейн и сауна, 12 месяцев',term:12,time:'full',pool:1,sauna:1,l:['Всё включено','Скидка за срок −22%']}];
+var tp=function(t){return((t.time==='full'?18000:13000)+(t.pool?6000:0)+(t.sauna?3000:0))*t.term*(1-DISC[t.term])};
+$('#plans-l').innerHTML=T.map(function(t,i){return '<article class="card'+(i===1?' pop':'')+'"><h3>'+t.n+'</h3><p class="sub">'+t.d+'</p><div class="disp pr">'+fmt(tp(t))+'</div><p class="sub">'+fmt(tp(t)/t.term)+' в месяц</p><ul>'+t.l.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button class="btn" data-i="'+i+'">Оформить заявку</button></article>'}).join('');
+$('#plans-l').onclick=function(e){var b=e.target.closest('button');if(!b)return;var t=T[b.dataset.i],p=tp(t);openDlg({kind:'plan',title:'Заявка на абонемент',sub:'Тариф «'+t.n+'»: '+t.d+'. Итого '+fmt(p)+'.',what:'Тариф «'+t.n+'» — '+fmt(p),term:t.term})};
+$('#promos').onclick=function(e){var b=e.target.closest('button');if(!b)return;if(b.dataset.p)S.promo='TEMPO5';if(b.dataset.s)S.stud=true;setUI();readUI();calc();goto('#calc');toast('Применено в калькуляторе')};
+/* кабинет: демо-режим, данные только в этом браузере */
+var mode='in',users=function(){return st.get('tempo_users',{})},who=function(){return st.get('tempo_session',null)};
+function sha(s){return crypto.subtle.digest('SHA-256',new TextEncoder().encode(s)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('')})}
+function authHtml(){var r=mode==='up';return '<form class="card fm" id="auth" novalidate><h3>'+(r?'Регистрация':'Вход')+'</h3>'+(r?'<label>Имя<input id="a_n" autocomplete="name"></label>':'')+'<label>Email<input id="a_e" type="email" autocomplete="email"></label><label>Пароль, от 6 символов<input id="a_p" type="password" autocomplete="'+(r?'new':'current')+'-password"></label><div class="er" id="a_er"></div><div class="row"><button class="btn">'+(r?'Создать кабинет':'Войти')+'</button><button type="button" class="btn ghost" id="a_sw">'+(r?'У меня есть кабинет':'Создать кабинет')+'</button></div><p class="note2">Демо-режим: данные и хэш пароля хранятся только в этом браузере, сервера пока нет. Не используйте реальные пароли.</p></form>'}
+function renderAcc(){
+ var el=$('#accb'),em=who(),u=em&&users()[em];if(!u){el.innerHTML=authHtml();return}
+ var n=Date.now(),sub=st.get('tempo_sub',null),up=recs.filter(function(r){return r.ts>n&&r.kind!=='plan'}).sort(function(a,b){return a.ts-b.ts}),hs=recs.filter(function(r){return r.kind==='class'&&r.ts&&r.ts<=n}).sort(function(a,b){return b.ts-a.ts}),cnt={},mins=0,fav='—';
+ hs.forEach(function(r){cnt[r.dir]=(cnt[r.dir]||0)+1;mins+=r.mins});Object.keys(cnt).forEach(function(k){if(fav==='—'||cnt[k]>cnt[fav])fav=k});
+ var li=function(r,c){return '<li><span>'+esc(r.dir)+(r.kind==='wait'&&c?' (очередь)':'')+', '+dfmt(r.ts)+' '+hhmm(r.ts)+'</span>'+(c?'<button class="btn ghost sm" data-code="'+esc(r.code)+'" data-t="Отменить">Отменить</button>':'')+'</li>'};
+ el.innerHTML='<form class="card fm" id="pf"><h3>'+esc(u.name)+'</h3><label>Имя<input id="p_n" value="'+esc(u.name)+'"></label><label>Телефон<input id="p_p" type="tel" value="'+esc(prof.phone)+'"></label><label>Email<input value="'+esc(em)+'" disabled></label><div class="row"><button class="btn sm">Сохранить</button><button type="button" id="out" class="btn ghost sm">Выйти</button></div></form>'
+ +'<div class="card"><h3>Абонемент</h3>'+(sub?'<p>'+esc(sub.title)+'</p><p class="sub">Заявка принята, оплата на ресепшн. Если активировать сегодня, он действует до <b>'+dfmt(sub.end)+'</b>.</p>':'<p class="sub">Активного абонемента нет.</p><a class="btn sm" href="#plans">Выбрать тариф</a>')+'</div>'
+ +'<div class="card"><h3>Мой QR-код</h3><div id="qr"></div><p class="note2">Номер участника '+esc(u.id)+'. Покажите на ресепшн.</p></div>'
+ +'<div class="card"><h3>Статистика</h3><div class="disp big">'+hs.length+'</div><p class="sub">занятий посещено, '+mins+' мин. Любимое направление: '+esc(fav)+'.</p></div>'
+ +'<div class="card"><h3>Предстоящие тренировки</h3><ul class="mini">'+(up.length?up.map(function(r){return li(r,1)}).join(''):'<li>Записей нет</li>')+'</ul></div>'
+ +'<div class="card"><h3>История посещений</h3><ul class="mini">'+(hs.length?hs.slice(0,8).map(function(r){return li(r,0)}).join(''):'<li>Пока пусто</li>')+'</ul><p class="note2">Посещением считается прошедшее занятие, на которое вы были записаны. Отметка на входе появится вместе с серверной частью.</p></div>';
+ if(window.QRCode)new QRCode($('#qr'),{text:'TEMPO:'+u.id,width:150,height:150});else $('#qr').textContent=u.id;
+}
+$('#accb').addEventListener('submit',function(e){e.preventDefault();var id=e.target.id,us=users();
+ if(id==='auth'){var em=$('#a_e').value.trim().toLowerCase(),pw=$('#a_p').value,er=$('#a_er');
+  if(!/^\S+@\S+\.\S+$/.test(em)){er.textContent='Введите корректный email';return}
+  if(pw.length<6){er.textContent='Пароль — минимум 6 символов';return}
+  if(!window.crypto||!crypto.subtle){er.textContent='Браузер не поддерживает хэширование пароля';return}
+  sha(pw).then(function(h){if(mode==='up'){var nm=$('#a_n').value.trim();if(nm.length<2){er.textContent='Введите имя';return}if(us[em]){er.textContent='Этот email уже зарегистрирован';return}us[em]={name:nm,hash:h,id:'T'+Date.now().toString(36).toUpperCase()};st.set('tempo_users',us)}else if(!us[em]||us[em].hash!==h){er.textContent='Неверный email или пароль';return}st.set('tempo_session',em);toast('Вы вошли в кабинет');renderAcc()});
+ }else if(id==='pf'){var m=who();us[m].name=$('#p_n').value.trim()||us[m].name;st.set('tempo_users',us);prof={name:us[m].name,phone:$('#p_p').value.trim()};st.set('tempo_prof',prof);toast('Данные сохранены');renderAcc()}});
+$('#accb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;if(b.id==='a_sw'){mode=mode==='in'?'up':'in';renderAcc()}else if(b.id==='out'){st.set('tempo_session',null);renderAcc()}else if(b.dataset.code)cancelBtn(b,function(){removeRec(function(r){return r.code===b.dataset.code})})});
+/* отзывы */
+var RV=st.get('tempo_rev',[{n:'Алия',r:5,t:'Удобно записываться и сразу видно свободные места.',demo:1},{n:'Ерлан',r:4,t:'Хорошее вечернее расписание, хотелось бы больше кроссфита.',demo:1},{n:'Диана',r:5,t:'Йога по утрам — лучшее начало дня.',demo:1}]);
+function renderRev(){var a=RV.reduce(function(s,x){return s+x.r},0)/(RV.length||1);$('#avg').textContent=RV.length?'Средняя оценка '+a.toFixed(1).replace('.',',')+' из 5, отзывов: '+RV.length:'Отзывов пока нет';$('#rl').innerHTML=RV.map(function(x){return '<article class="card"><div class="st" aria-label="Оценка '+x.r+' из 5">'+'★'.repeat(x.r)+'☆'.repeat(5-x.r)+'</div><p>'+esc(x.t)+'</p><p class="sub"><b>'+esc(x.n)+'</b>'+(x.demo?' — пример отзыва':'')+'</p></article>'}).join('')}
+$('#rf').addEventListener('submit',function(e){e.preventDefault();var n=$('#r_n').value.trim(),t=$('#r_t').value.trim();if(n.length<2||t.length<5){$('#r_e').textContent='Укажите имя и напишите отзыв, минимум 5 символов';return}$('#r_e').textContent='';RV.unshift({n:n,r:+$('#r_r').value,t:t});st.set('tempo_rev',RV);$('#r_t').value='';renderRev();toast('Спасибо за отзыв!')});
+/* напоминание о ближайшей тренировке (только на странице) */
+function renderNote(){var n=Date.now(),u=recs.filter(function(r){return r.kind==='class'&&r.ts>n&&r.ts-n<864e5}).sort(function(a,b){return a.ts-b.ts})[0];$('#note').textContent=u?'Скоро занятие «'+u.dir+'» в '+hhmm(u.ts)+', через '+Math.max(1,Math.round((u.ts-n)/36e5))+' ч. Вы записаны.':''}
+var _rr=renderRecs;renderRecs=function(){_rr();renderAcc();renderNote()};
+setUI();calc();renderTabs();renderList();renderRecs();renderRev();
+})();
+</script>
+</body>
+</html>
